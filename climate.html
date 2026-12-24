@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skin Forecast — DermShelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <main id="page-content">
+    <section class="card" aria-labelledby="climate-search-title">
+      <div class="card-header">
+        <div>
+          <h2 id="climate-search-title" class="card-title">Choose Your Location</h2>
+          <p class="card-subtitle">
+            Search any city or use GPS to load live UV index, humidity, and air quality for your routine.
+          </p>
+        </div>
+        <span class="badge badge-teal">Open-Meteo Live</span>
+      </div>
+
+      <form id="climate-form" class="form-stack" novalidate>
+        <div class="climate-search-row">
+          <input
+            type="search"
+            id="climate-city-input"
+            class="search-input"
+            placeholder="Search a city (e.g. Dhaka, Chattogram, London, Tokyo)..."
+            aria-label="Search city for skin forecast"
+          />
+          <button type="submit" id="climate-search-btn" class="btn btn-primary">
+            Search City
+          </button>
+          <button type="button" id="btn-use-location" class="btn btn-secondary">
+            Use GPS
+          </button>
+        </div>
+      </form>
+
+      <div style="margin-top:0.9rem;">
+        <div
+          id="climate-quick-cities"
+          class="quick-pills"
+          aria-label="Quick city shortcuts"
+        ></div>
+      </div>
+
+      <div
+        id="climate-city-results"
+        class="city-results hidden"
+        aria-label="City search results"
+        aria-live="polite"
+      ></div>
+
+      <p
+        id="climate-updated-at"
+        class="form-hint"
+        style="margin-top:0.85rem;"
+        aria-live="polite"
+      >
+        Loading your saved location...
+      </p>
+    </section>
+
+    <section id="climate-hero-slot" aria-label="Current skin climate summary" aria-live="polite">
+      <div class="climate-hero">
+        <div class="climate-hero-top">
+          <div class="climate-location">
+            <span class="climate-eyebrow">Syncing live data...</span>
+            <h2>Loading forecast</h2>
+            <p>Checking live temperature, UV index, and air quality</p>
+          </div>
+          <div class="climate-hero-temp">
+            <strong>--°C</strong>
+            <span>Fetching forecast</span>
+          </div>
+        </div>
+        <div class="climate-hero-metrics">
+          <div class="climate-metric-box"><span>UV Index</span><strong>—</strong></div>
+          <div class="climate-metric-box"><span>Humidity</span><strong>—</strong></div>
+          <div class="climate-metric-box"><span>US AQI</span><strong>—</strong></div>
+          <div class="climate-metric-box"><span>Wind</span><strong>—</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="climate-advice-title">
+      <div class="card-header">
+        <div>
+          <h2 id="climate-advice-title" class="card-title">Today's Climate Skincare Advice</h2>
+          <p class="card-subtitle">
+            Actionable SPF, hydration, and cleansing adjustments tailored to current weather readings.
+          </p>
+        </div>
+        <a href="routine.html" class="btn btn-secondary btn-sm">Open Routine</a>
+      </div>
+
+      <div id="climate-advice-grid" class="advice-grid" aria-live="polite">
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-block skeleton-line short"></div>
+          <div class="skeleton-block skeleton-line"></div>
+        </div>
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-block skeleton-line short"></div>
+          <div class="skeleton-block skeleton-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="climate-forecast-title">
+      <div class="card-header">
+        <div>
+          <h2 id="climate-forecast-title" class="card-title">3-Day Peak UV &amp; Temperature Outlook</h2>
+          <p class="card-subtitle">
+            Plan outdoor errands, sunscreen reapplication, and exfoliant nights ahead.
+          </p>
+        </div>
+        <span class="badge badge-am">UV Scale 0–11+</span>
+      </div>
+
+      <div id="climate-forecast-grid" class="forecast-grid" aria-live="polite">
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-block skeleton-line short"></div>
+          <div class="skeleton-block skeleton-line medium"></div>
+          <div class="skeleton-block skeleton-line"></div>
+        </div>
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-block skeleton-line short"></div>
+          <div class="skeleton-block skeleton-line medium"></div>
+          <div class="skeleton-block skeleton-line"></div>
+        </div>
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-block skeleton-line short"></div>
+          <div class="skeleton-block skeleton-line medium"></div>
+          <div class="skeleton-block skeleton-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="climate-air-title">
+      <div class="card-header">
+        <div>
+          <h2 id="climate-air-title" class="card-title">Air Quality &amp; Exposure Details</h2>
+          <p class="card-subtitle">
+            Live particulate matter (PM2.5 &amp; PM10) and wind readings to guide evening cleansing.
+          </p>
+        </div>
+        <span class="badge badge-neutral">Live Sensors</span>
+      </div>
+
+      <div id="climate-air-details" aria-live="polite">
+        <div class="skeleton-block skeleton-line medium"></div>
+        <div class="skeleton-block skeleton-line" style="margin-top:0.65rem;"></div>
+      </div>
+    </section>
+
+    <section class="notice-strip" aria-label="Forecast data note">
+      <div>
+        <strong>Data &amp; Sun Safety Note:</strong> Weather, UV, and air-quality values are pulled live from Open-Meteo and may differ slightly from local street-level conditions. UV index peaks typically occur around midday—adjust SPF reapplication and shade when spending extended time outdoors.
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/climate.js"></script>
+</body>
+</html>

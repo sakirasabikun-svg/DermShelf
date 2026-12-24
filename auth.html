@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — DermShelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="auth-layout">
+    <aside class="auth-brand-panel" aria-label="DermShelf overview">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark">DS</div>
+        <div class="brand-wordmark">
+          <strong>DermShelf</strong>
+          <span>Apothecary Suite</span>
+        </div>
+      </a>
+
+      <div class="auth-brand-content">
+        <h1>Your skincare shelf, organized and safety-checked.</h1>
+        <p>
+          Keep every cleanser, serum, treatment, and sunscreen in one minimalist workspace—with active conflict alerts, expiry tracking, and live daily skin insights.
+        </p>
+
+        <div class="auth-highlights">
+          <div class="auth-highlight">
+            <span class="auth-highlight-dot" aria-hidden="true">&#10003;</span>
+            <span>Smart alias detection for retinol, AHA, BHA, BPO &amp; vitamin C</span>
+          </div>
+          <div class="auth-highlight">
+            <span class="auth-highlight-dot" aria-hidden="true">&#10003;</span>
+            <span>AM / PM routine planner with same-slot conflict alerts</span>
+          </div>
+          <div class="auth-highlight">
+            <span class="auth-highlight-dot" aria-hidden="true">&#10003;</span>
+            <span>30, 60 &amp; 90-day expiry reminders for your entire shelf</span>
+          </div>
+          <div class="auth-highlight">
+            <span class="auth-highlight-dot" aria-hidden="true">&#10003;</span>
+            <span>Live UV, humidity, AQI forecast &amp; product lookup tools</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="auth-panel-foot">
+        DermShelf · Educational skincare workspace, not medical advice.
+      </p>
+    </aside>
+
+    <main class="auth-form-panel">
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="auth-card-head">
+          <h2 id="auth-title">Welcome back</h2>
+          <p id="auth-subtitle">
+            Sign in to manage your skincare shelf, routines, and alerts.
+          </p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button
+            type="button"
+            id="tab-login"
+            class="tab-btn active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="auth-form"
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            id="tab-register"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="auth-form"
+          >
+            Register
+          </button>
+        </div>
+
+        <form id="auth-form" class="form-stack" novalidate>
+          <div id="auth-error" class="form-error hidden" role="alert"></div>
+          <div
+            id="auth-notice"
+            class="alert-item safe hidden"
+            role="status"
+            style="padding:0.65rem 0.85rem;font-size:0.84rem;font-weight:500;color:var(--safe);"
+          ></div>
+
+          <div id="name-group" class="field hidden">
+            <label for="auth-name">Full Name</label>
+            <input
+              id="auth-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Enter your full name"
+            />
+          </div>
+
+          <div class="field">
+            <label for="auth-email">Email Address</label>
+            <input
+              id="auth-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="auth-password">Password</label>
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <button type="submit" id="auth-submit" class="btn btn-primary btn-full btn-lg">
+            Login
+          </button>
+        </form>
+      </section>
+
+      <a href="index.html" class="auth-back-link">&larr; Back to home</a>
+    </main>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

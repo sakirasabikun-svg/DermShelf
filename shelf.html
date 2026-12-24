@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Shelf — DermShelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <main id="page-content">
+    <section id="shelf-conflict-banner" class="hidden" aria-live="polite"></section>
+
+    <section class="card" aria-label="Shelf search and filters">
+      <div class="toolbar">
+        <div class="toolbar-filters">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search name, brand, or ingredient..."
+            aria-label="Search products"
+          />
+
+          <select id="filter-slot" class="filter-select" aria-label="Filter by routine slot">
+            <option value="ALL">All Slots</option>
+            <option value="AM">AM Only</option>
+            <option value="PM">PM Only</option>
+            <option value="BOTH">AM &amp; PM (Both)</option>
+          </select>
+
+          <select id="filter-category" class="filter-select" aria-label="Filter by category">
+            <option value="ALL">All Categories</option>
+            <option value="cleanser">Cleanser</option>
+            <option value="toner">Toner</option>
+            <option value="serum">Serum</option>
+            <option value="moisturizer">Moisturizer</option>
+            <option value="sunscreen">Sunscreen</option>
+            <option value="treatment">Treatment</option>
+            <option value="other">Other</option>
+          </select>
+
+          <select id="filter-status" class="filter-select" aria-label="Filter by status">
+            <option value="ALL">All Statuses</option>
+            <option value="CONFLICT">Has Conflict</option>
+            <option value="EXPIRING">Expiring (30d)</option>
+            <option value="EXPIRED">Expired</option>
+            <option value="SAFE">Safe &amp; Fresh</option>
+          </select>
+
+          <select id="sort-select" class="filter-select" aria-label="Sort products">
+            <option value="newest">Newest First</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="expiry">Soonest Expiry</option>
+          </select>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <span id="shelf-count" class="badge badge-neutral tabular">0 products</span>
+          <button type="button" id="btn-clear-filters" class="btn btn-ghost btn-sm hidden">
+            Clear Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="products-grid" class="products-grid" aria-label="Skincare products">
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-line short"></div>
+        <div class="skeleton-block skeleton-line medium"></div>
+        <div class="skeleton-block skeleton-line"></div>
+        <div class="skeleton-block skeleton-line short"></div>
+      </div>
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-line short"></div>
+        <div class="skeleton-block skeleton-line medium"></div>
+        <div class="skeleton-block skeleton-line"></div>
+        <div class="skeleton-block skeleton-line short"></div>
+      </div>
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-line short"></div>
+        <div class="skeleton-block skeleton-line medium"></div>
+        <div class="skeleton-block skeleton-line"></div>
+        <div class="skeleton-block skeleton-line short"></div>
+      </div>
+    </section>
+
+    <section id="empty-state" class="empty-state hidden" aria-live="polite"></section>
+  </main>
+
+  <div
+    id="product-modal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Product</h3>
+        <button
+          type="button"
+          id="btn-close-modal"
+          class="icon-btn"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="product-form" class="form-stack" novalidate>
+        <input type="hidden" id="product-id" />
+        <div id="product-error" class="form-error hidden" role="alert"></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="product-name">Product Name *</label>
+            <input
+              id="product-name"
+              type="text"
+              placeholder="e.g. Retinol 0.3% Serum"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="product-brand">Brand</label>
+            <input
+              id="product-brand"
+              type="text"
+              placeholder="e.g. CeraVe"
+            />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="product-category">Category</label>
+            <select id="product-category">
+              <option value="cleanser">Cleanser</option>
+              <option value="toner">Toner</option>
+              <option value="serum" selected>Serum</option>
+              <option value="moisturizer">Moisturizer</option>
+              <option value="sunscreen">Sunscreen</option>
+              <option value="treatment">Treatment</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="product-slot">Routine Slot</label>
+            <select id="product-slot">
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+              <option value="BOTH" selected>BOTH</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="product-expiry">Expiry Date</label>
+          <input id="product-expiry" type="date" />
+          <span class="form-hint">Optional — add to get 30, 60, and 90-day expiry reminders.</span>
+        </div>
+
+        <div class="field">
+          <label for="product-ingredients">Key Ingredients</label>
+          <textarea
+            id="product-ingredients"
+            rows="3"
+            placeholder="Separate with commas, e.g. retinol, niacinamide, ceramides"
+          ></textarea>
+          <span class="form-hint">Aliases like tretinoin, adapalene, glycolic acid, salicylic acid, and ascorbic acid are detected automatically.</span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-modal" class="btn btn-secondary">
+            Cancel
+          </button>
+          <button type="submit" id="btn-save-product" class="btn btn-primary">
+            Add Product
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/shelf.js"></script>
+</body>
+</html>

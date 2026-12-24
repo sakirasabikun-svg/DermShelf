@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expiry Tracker — DermShelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <main id="page-content">
+    <section class="stats-grid" aria-label="Expiry summary statistics">
+      <article class="stat-card accent-danger">
+        <div class="stat-top">
+          <span class="stat-label">Expired</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m15 9-6 6" />
+              <path d="m9 9 6 6" />
+            </svg>
+          </div>
+        </div>
+        <strong id="expiry-expired-count" class="stat-value">0</strong>
+        <span class="stat-hint">Past expiry date</span>
+      </article>
+
+      <article class="stat-card accent-warning">
+        <div class="stat-top">
+          <span class="stat-label">Expiring Soon</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+        </div>
+        <strong id="expiry-soon-count" class="stat-value">0</strong>
+        <span id="expiry-soon-hint" class="stat-hint">Due within 30 days</span>
+      </article>
+
+      <article class="stat-card accent-safe">
+        <div class="stat-top">
+          <span class="stat-label">Safe &amp; Fresh</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+        </div>
+        <strong id="expiry-safe-count" class="stat-value">0</strong>
+        <span class="stat-hint">Beyond selected window</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Missing Date</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4" />
+              <path d="M8 2v4" />
+              <path d="M3 10h18" />
+            </svg>
+          </div>
+        </div>
+        <strong id="expiry-missing-count" class="stat-value">0</strong>
+        <span class="stat-hint">No expiry date set yet</span>
+      </article>
+    </section>
+
+    <section class="card" aria-label="Expiry window and search controls">
+      <div class="toolbar">
+        <div class="toolbar-filters">
+          <div
+            id="expiry-window-tabs"
+            class="expiry-tabs"
+            role="group"
+            aria-label="Forecast window"
+          >
+            <button
+              type="button"
+              class="expiry-tab active"
+              data-days="30"
+              aria-pressed="true"
+            >
+              30 Days
+            </button>
+            <button
+              type="button"
+              class="expiry-tab"
+              data-days="60"
+              aria-pressed="false"
+            >
+              60 Days
+            </button>
+            <button
+              type="button"
+              class="expiry-tab"
+              data-days="90"
+              aria-pressed="false"
+            >
+              90 Days
+            </button>
+          </div>
+
+          <input
+            type="search"
+            id="expiry-search"
+            class="search-input"
+            placeholder="Search name, brand, or ingredient..."
+            aria-label="Search expiry lists"
+          />
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="expiry-expired-title">
+        <div class="card-header">
+          <div>
+            <h2 id="expiry-expired-title" class="card-title">Expired Products</h2>
+            <p class="card-subtitle">Formulas past their listed expiry date</p>
+          </div>
+          <span id="expiry-expired-badge" class="badge badge-danger tabular">0</span>
+        </div>
+        <div id="expiry-expired-list" class="alert-stack" aria-live="polite">
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-block skeleton-line short"></div>
+            <div class="skeleton-block skeleton-line medium"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="expiry-soon-title">
+        <div class="card-header">
+          <div>
+            <h2 id="expiry-soon-title" class="card-title">Expiring Soon (Next 30 Days)</h2>
+            <p class="card-subtitle">Prioritize finishing these before they expire</p>
+          </div>
+          <span id="expiry-soon-badge" class="badge badge-warning tabular">0</span>
+        </div>
+        <div id="expiry-soon-list" class="alert-stack" aria-live="polite">
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-block skeleton-line short"></div>
+            <div class="skeleton-block skeleton-line medium"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="expiry-safe-title">
+        <div class="card-header">
+          <div>
+            <h2 id="expiry-safe-title" class="card-title">Safe &amp; Fresh</h2>
+            <p class="card-subtitle">Products well beyond the selected forecast window</p>
+          </div>
+          <span id="expiry-safe-badge" class="badge badge-safe tabular">0</span>
+        </div>
+        <div id="expiry-safe-list" class="alert-stack" aria-live="polite">
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-block skeleton-line short"></div>
+            <div class="skeleton-block skeleton-line medium"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="expiry-missing-title">
+        <div class="card-header">
+          <div>
+            <h2 id="expiry-missing-title" class="card-title">Missing Expiry Date</h2>
+            <p class="card-subtitle">Add a date inline to start tracking freshness</p>
+          </div>
+          <span id="expiry-missing-badge" class="badge badge-neutral tabular">0</span>
+        </div>
+        <div id="expiry-missing-list" class="alert-stack" aria-live="polite">
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-block skeleton-line short"></div>
+            <div class="skeleton-block skeleton-line medium"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="notice-strip" aria-label="PAO freshness tip">
+      <div>
+        <strong>Freshness Tip (PAO):</strong> Many skincare bottles also show a Period After Opening icon (like <em>6M</em> or <em>12M</em>) on the back. Once opened, whichever comes earlier—the printed expiry date or the PAO limit—is usually the safer reference.
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/expiry.js"></script>
+</body>
+</html>

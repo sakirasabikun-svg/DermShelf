@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — DermShelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <main id="page-content">
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <h2 class="card-title">
+            Welcome back, <span id="dashboard-welcome-name">there</span>
+          </h2>
+          <p class="card-subtitle">
+            Here is a quick snapshot of your shelf safety, expiry dates, and daily skin conditions.
+          </p>
+        </div>
+        <div class="product-meta">
+          <a href="lookup.html" class="btn btn-secondary btn-sm">Live Lookup</a>
+          <a href="climate.html" class="btn btn-secondary btn-sm">Skin Forecast</a>
+          <a href="journal.html" class="btn btn-soft btn-sm">Skin Journal</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="climate-mini-slot" aria-label="Live skin climate">
+      <div class="climate-mini">
+        <div class="climate-mini-main">
+          <div class="climate-mini-temp">--°C</div>
+          <div class="climate-mini-meta">
+            <strong>Loading live skin climate...</strong>
+            <span>Checking UV index, humidity, and air quality</span>
+          </div>
+        </div>
+        <a href="climate.html" class="btn btn-white btn-sm">Open Forecast</a>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Shelf summary statistics">
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Total Products</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h16" />
+              <path d="M4 15h16" />
+              <path d="M7 7V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3" />
+              <path d="M14 7V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2" />
+              <path d="M4 19h16" />
+            </svg>
+          </div>
+        </div>
+        <strong id="stat-total" class="stat-value">0</strong>
+        <span class="stat-hint">Saved on your shelf</span>
+      </article>
+
+      <article class="stat-card accent-danger">
+        <div class="stat-top">
+          <span class="stat-label">Active Conflicts</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+              <path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z" />
+            </svg>
+          </div>
+        </div>
+        <strong id="stat-conflicts" class="stat-value">0</strong>
+        <span class="stat-hint">Smart alias pairs flagged</span>
+      </article>
+
+      <article class="stat-card accent-warning">
+        <div class="stat-top">
+          <span class="stat-label">Expiring (30d)</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+        </div>
+        <strong id="stat-expiring" class="stat-value">0</strong>
+        <span class="stat-hint">Expired or due within 30 days</span>
+      </article>
+
+      <article class="stat-card accent-safe">
+        <div class="stat-top">
+          <span class="stat-label">AM / PM Lineup</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+            </svg>
+          </div>
+        </div>
+        <strong id="stat-routine" class="stat-value">0 / 0</strong>
+        <span id="stat-routine-hint" class="stat-hint">0 AM · 0 PM active items</span>
+      </article>
+    </section>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="dashboard-conflicts-title">
+        <div class="card-header">
+          <div>
+            <h2 id="dashboard-conflicts-title" class="card-title">Ingredient Conflicts</h2>
+            <p class="card-subtitle">Overlapping actives detected across your shelf</p>
+          </div>
+          <a href="ingredients.html" class="btn btn-secondary btn-sm">Ingredient Lab</a>
+        </div>
+        <div id="dashboard-conflicts" class="alert-stack">
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-block skeleton-line short"></div>
+            <div class="skeleton-block skeleton-line medium"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="dashboard-expiry-title">
+        <div class="card-header">
+          <div>
+            <h2 id="dashboard-expiry-title" class="card-title">Expiry Alerts</h2>
+            <p class="card-subtitle">Expired items and products due within 30 days</p>
+          </div>
+          <a href="expiry.html" class="btn btn-secondary btn-sm">Expiry Tracker</a>
+        </div>
+        <div id="dashboard-expiry" class="alert-stack">
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-block skeleton-line short"></div>
+            <div class="skeleton-block skeleton-line medium"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="dashboard-recent-title">
+        <div class="card-header">
+          <div>
+            <h2 id="dashboard-recent-title" class="card-title">Recent Products</h2>
+            <p class="card-subtitle">Quick view of items on your shelf</p>
+          </div>
+          <a href="shelf.html" class="btn btn-secondary btn-sm">View Shelf</a>
+        </div>
+        <div id="dashboard-recent-products">
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-block skeleton-line short"></div>
+            <div class="skeleton-block skeleton-line medium"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="dashboard-tip-title">
+        <div class="card-header">
+          <div>
+            <h2 id="dashboard-tip-title" class="card-title">Tip of the Day</h2>
+            <p class="card-subtitle">Everyday skin habit worth keeping</p>
+          </div>
+          <a href="tips.html" class="btn btn-secondary btn-sm">All Tips</a>
+        </div>
+        <div id="dashboard-daily-tip">
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-block skeleton-line short"></div>
+            <div class="skeleton-block skeleton-line"></div>
+          </div>
+        </div>
+        <div class="product-meta" style="margin-top:0.9rem;padding-top:0.85rem;border-top:1px solid var(--border);">
+          <a href="routine.html" class="btn btn-ghost btn-sm">AM / PM Routine &rarr;</a>
+          <a href="journal.html" class="btn btn-ghost btn-sm">Read Skin Journal &rarr;</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

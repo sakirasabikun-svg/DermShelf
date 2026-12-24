@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingredient Lab — DermShelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <main id="page-content">
+    <section class="stats-grid" aria-label="Ingredient conflict statistics">
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Total Conflicts</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6" />
+              <path d="M10 3v6.5L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.5V3" />
+              <path d="M8.5 14h7" />
+            </svg>
+          </div>
+        </div>
+        <strong id="lab-stat-total" class="stat-value">0</strong>
+        <span class="stat-hint">Flagged pairs across your shelf</span>
+      </article>
+
+      <article class="stat-card accent-danger">
+        <div class="stat-top">
+          <span class="stat-label">High Risk</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+              <path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z" />
+            </svg>
+          </div>
+        </div>
+        <strong id="lab-stat-high" class="stat-value">0</strong>
+        <span class="stat-hint">Stronger irritation potential</span>
+      </article>
+
+      <article class="stat-card accent-warning">
+        <div class="stat-top">
+          <span class="stat-label">Same Routine Slot</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+        </div>
+        <strong id="lab-stat-same-slot" class="stat-value">0</strong>
+        <span class="stat-hint">Overlapping in AM or PM</span>
+      </article>
+
+      <article class="stat-card accent-safe">
+        <div class="stat-top">
+          <span class="stat-label">Tracked Active Groups</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+              <path d="m2 17 10 5 10-5" />
+              <path d="m2 12 10 5 10-5" />
+            </svg>
+          </div>
+        </div>
+        <strong id="lab-stat-groups" class="stat-value">5</strong>
+        <span class="stat-hint">Smart alias families checked</span>
+      </article>
+    </section>
+
+    <section class="card" aria-labelledby="lab-shelf-title">
+      <div class="card-header">
+        <div>
+          <h2 id="lab-shelf-title" class="card-title">Active Shelf Conflicts</h2>
+          <p class="card-subtitle">
+            Review pairs detected across your saved products. Click a product pill to edit its routine slot.
+          </p>
+        </div>
+
+        <div
+          id="lab-conflict-filters"
+          class="quick-pills"
+          role="group"
+          aria-label="Filter shelf conflicts"
+        >
+          <button
+            type="button"
+            class="filter-pill active"
+            data-filter="ALL"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            class="filter-pill"
+            data-filter="HIGH"
+            aria-pressed="false"
+          >
+            High Risk
+          </button>
+          <button
+            type="button"
+            class="filter-pill"
+            data-filter="SAME_SLOT"
+            aria-pressed="false"
+          >
+            Same Slot
+          </button>
+          <button
+            type="button"
+            class="filter-pill"
+            data-filter="SEPARATED"
+            aria-pressed="false"
+          >
+            Separated
+          </button>
+        </div>
+      </div>
+
+      <div id="lab-shelf-conflicts" class="alert-stack" aria-live="polite">
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-block skeleton-line short"></div>
+          <div class="skeleton-block skeleton-line medium"></div>
+          <div class="skeleton-block skeleton-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tester-title">
+      <div class="card-header">
+        <div>
+          <h2 id="tester-title" class="card-title">Interactive Conflict Tester</h2>
+          <p class="card-subtitle">
+            Tap ingredient chips or type a comma-separated list to test pairings before buying or layering.
+          </p>
+        </div>
+        <span class="badge badge-teal">Instant Check</span>
+      </div>
+
+      <div class="form-stack">
+        <div>
+          <span class="form-hint" style="display:block;margin-bottom:0.45rem;">Quick pick ingredients:</span>
+          <div id="tester-chip-picker" class="chip-picker" aria-label="Quick ingredient selector"></div>
+        </div>
+
+        <div class="field">
+          <label for="tester-input">Ingredients to Check</label>
+          <textarea
+            id="tester-input"
+            rows="3"
+            placeholder="e.g. tretinoin, glycolic acid, niacinamide"
+          ></textarea>
+          <span class="form-hint">
+            Separate entries with commas, semicolons, or new lines. Aliases map automatically to active groups.
+          </span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+          <button type="button" id="btn-test-conflicts" class="btn btn-primary btn-sm">
+            Check Compatibility
+          </button>
+          <button type="button" id="btn-clear-tester" class="btn btn-secondary btn-sm">
+            Clear
+          </button>
+        </div>
+
+        <div id="tester-results" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="reference-title">
+      <div class="card-header">
+        <div>
+          <h2 id="reference-title" class="card-title">Alias Dictionary &amp; Conflict Rules</h2>
+          <p class="card-subtitle">
+            See which ingredient names trigger each active group and how DermShelf rates pairing risks.
+          </p>
+        </div>
+        <input
+          type="search"
+          id="dict-search"
+          class="search-input"
+          placeholder="Filter alias or rule (e.g. retinol, bha)..."
+          aria-label="Filter alias dictionary and conflict rules"
+        />
+      </div>
+
+      <div class="form-stack" style="gap:1.5rem;">
+        <div>
+          <h3 class="card-title" style="font-size:0.93rem;margin-bottom:0.6rem;">
+            Tracked Active Groups &amp; Aliases
+          </h3>
+          <div class="dict-table-wrap">
+            <table class="dict-table">
+              <thead>
+                <tr>
+                  <th>Active Group</th>
+                  <th>Recognized Aliases</th>
+                  <th>Common Role</th>
+                  <th>Watch With</th>
+                </tr>
+              </thead>
+              <tbody id="alias-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="card-title" style="font-size:0.93rem;margin-bottom:0.6rem;">
+            Pairing Conflict Rules
+          </h3>
+          <div class="dict-table-wrap">
+            <table class="dict-table">
+              <thead>
+                <tr>
+                  <th>Pair</th>
+                  <th>Severity</th>
+                  <th>Why It Matters</th>
+                  <th>Practical Tip</th>
+                </tr>
+              </thead>
+              <tbody id="rules-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice-strip" aria-label="Educational guidance note">
+      <div>
+        <strong>Note on Sensitivity:</strong> Compatibility rules highlight common irritation risks—they do not mean every person will react to a pairing, and professionally blended products may buffer multiple actives safely. When in doubt, patch-test or ask a dermatologist.
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/ingredients.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DermShelf — Smart Skincare Shelf &amp; Daily Skin Hub</title>
+  <meta
+    name="description"
+    content="Organize your skincare shelf, detect ingredient conflicts, track expiry dates, and get live UV, climate, and skincare guidance in one workspace."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="landing-body">
+  <header class="landing-nav">
+    <div class="landing-nav-inner">
+      <a href="index.html" class="brand-link" aria-label="DermShelf home">
+        <div class="brand-mark sm">DS</div>
+        <div class="brand-wordmark">
+          <strong>DermShelf</strong>
+          <span>Apothecary Suite</span>
+        </div>
+      </a>
+
+      <nav class="landing-links" aria-label="Page sections">
+        <a href="#features">Features</a>
+        <a href="#daily-hub">Daily Hub</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+
+      <div class="landing-actions">
+        <a href="auth.html" id="nav-login-btn" class="btn btn-ghost">Login</a>
+        <a href="auth.html?mode=register" id="nav-cta-btn" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-eyebrow">Minimalist Skincare Workspace</span>
+          <h1 class="hero-title">
+            Organize your shelf, <span>avoid active clashes</span>, care smarter every day.
+          </h1>
+          <p class="hero-subtitle">
+            Track every cleanser, serum, and sunscreen in one place—with smart ingredient alias alerts, AM/PM routine planning, expiry tracking, live UV &amp; AQI advice, and curated skincare guides.
+          </p>
+
+          <div class="hero-cta">
+            <a href="auth.html?mode=register" id="hero-primary-btn" class="btn btn-primary btn-lg">
+              Start Your Shelf
+            </a>
+            <a href="#features" class="btn btn-secondary btn-lg">
+              Explore Features
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong class="tabular">11 Pages</strong>
+              <span>Focused multi-page suite</span>
+            </div>
+            <div class="hero-stat">
+              <strong class="tabular">5 Groups</strong>
+              <span>Smart active alias checks</span>
+            </div>
+            <div class="hero-stat">
+              <strong class="tabular">Live APIs</strong>
+              <span>UV, AQI, Wiki &amp; products</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="preview-card" aria-label="Routine check preview">
+          <div class="preview-header">
+            <div>
+              <strong>Evening Routine Check</strong>
+              <p class="form-hint">Sample workspace preview</p>
+            </div>
+            <span class="badge badge-teal">Active Scan</span>
+          </div>
+
+          <div class="preview-list">
+            <div class="preview-item">
+              <div class="preview-item-info">
+                <strong>Retinol 0.3% Serum</strong>
+                <span>Treatment · Retinoid alias matched</span>
+              </div>
+              <span class="badge badge-pm">PM</span>
+            </div>
+
+            <div class="preview-item">
+              <div class="preview-item-info">
+                <strong>Glycolic Acid 7% Toner</strong>
+                <span>Toner · AHA exfoliant detected</span>
+              </div>
+              <span class="badge badge-warning">Conflict</span>
+            </div>
+
+            <div class="preview-item">
+              <div class="preview-item-info">
+                <strong>Daily Fluid SPF 50+</strong>
+                <span>Sunscreen · Exp 14 Aug 2027</span>
+              </div>
+              <span class="badge badge-am">AM</span>
+            </div>
+          </div>
+
+          <div class="preview-alert">
+            <strong>Same-Slot Active Conflict: RETINOL + AHA</strong>
+            <p>
+              Both formulas sit in your PM slot. Alternating nights helps reduce dryness and irritation risk.
+            </p>
+          </div>
+
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);"
+          >
+            <span class="badge badge-teal">Skin Forecast · Live UV &amp; AQI</span>
+            <span class="form-hint tabular">SPF &amp; humidity guidance updated daily</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features" class="landing-section">
+      <div class="section-heading">
+        <span class="badge badge-teal">Core Workspace</span>
+        <h2>Everything your skincare shelf needs</h2>
+        <p>
+          Built as a clean, multi-page platform where inventory, safety checks, and daily skincare habits stay neatly separated and easy to scan.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h16" />
+              <path d="M4 15h16" />
+              <path d="M7 7V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3" />
+              <path d="M14 7V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2" />
+              <path d="M8 15v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v4" />
+              <path d="M4 19h16" />
+            </svg>
+          </div>
+          <h3>Personal Skincare Shelf</h3>
+          <p>
+            Store products with brand, category, routine slot, expiry date, and ingredients. Filter instantly by search term, slot, or status.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6" />
+              <path d="M10 3v6.5L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.5V3" />
+              <path d="M8.5 14h7" />
+            </svg>
+          </div>
+          <h3>Smart Conflict Lab</h3>
+          <p>
+            Detect clashing actives using smart alias matching—catching tretinoin, adapalene, glycolic acid, salicylic acid, and vitamin C derivatives.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </div>
+          <h3>AM / PM Routine Planner</h3>
+          <p>
+            View morning and evening lineups side by side in suggested layering order, and switch slots quickly whenever a conflict pops up.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+          <h3>Expiry Tracker</h3>
+          <p>
+            Spot expired products immediately and plan ahead with 30, 60, and 90-day filters—plus quick inline expiry date updates for undated items.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+            </svg>
+          </div>
+          <h3>Live Climate &amp; UV</h3>
+          <p>
+            Pull real-time temperature, humidity, UV index, and AQI via Open-Meteo to adapt SPF reapplication, moisturizer weight, and cleansing.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+          </div>
+          <h3>Journal, Tips &amp; Lookup</h3>
+          <p>
+            Read curated skincare guides, search ingredient summaries on Wikipedia, check off daily habits, and import real products by barcode.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="daily-hub" class="landing-section">
+      <div class="section-heading">
+        <span class="badge badge-teal">Daily Skin Hub</span>
+        <h2>Live information for everyday skin care</h2>
+        <p>
+          Beyond tracking bottles on a shelf, DermShelf pulls live environmental and ingredient data you can actually use each morning and night.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Skin Forecast</h3>
+            <span class="badge badge-am">Open-Meteo API</span>
+          </div>
+          <p class="card-subtitle" style="font-size:0.88rem;line-height:1.6;">
+            Search any city or use GPS to view current UV index, humidity, US AQI, PM2.5, and a 3-day peak UV meter paired with tailored skincare recommendations.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Live Product Lookup</h3>
+            <span class="badge badge-teal">Open Beauty Facts</span>
+          </div>
+          <p class="card-subtitle" style="font-size:0.88rem;line-height:1.6;">
+            Look up skincare items by product name or barcode, preview listed ingredients and guessed categories, then add them directly to your personal shelf.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Skin Journal</h3>
+            <span class="badge badge-pm">Guides + Wikipedia</span>
+          </div>
+          <p class="card-subtitle" style="font-size:0.88rem;line-height:1.6;">
+            Browse structured guides on barrier repair, purging vs. breakouts, sunscreen habits, and layering—plus instant Wikipedia summaries for dermatology terms.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Daily Tips &amp; Checklist</h3>
+            <span class="badge badge-safe">Habit Tracker</span>
+          </div>
+          <p class="card-subtitle" style="font-size:0.88rem;line-height:1.6;">
+            Filter tips by skin type and AM/PM timing, bookmark favorites, review today's weather-priority skin tip, and tick off your daily care checklist.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="landing-section">
+      <div class="section-heading">
+        <span class="badge badge-teal">How It Works</span>
+        <h2>Up and running in three quick steps</h2>
+        <p>Keep your entire routine organized without spreadsheets or guesswork.</p>
+      </div>
+
+      <div class="workflow-grid">
+        <article class="workflow-step">
+          <div class="step-num tabular">1</div>
+          <h3>Add or look up products</h3>
+          <p>
+            Enter products manually or search Open Beauty Facts by name or barcode to prefill brands and ingredient lists in seconds.
+          </p>
+        </article>
+
+        <article class="workflow-step">
+          <div class="step-num tabular">2</div>
+          <h3>Spot conflicts &amp; expiry dates</h3>
+          <p>
+            Assign AM, PM, or BOTH slots so DermShelf can highlight overlapping actives and products nearing expiration.
+          </p>
+        </article>
+
+        <article class="workflow-step">
+          <div class="step-num tabular">3</div>
+          <h3>Check live daily guidance</h3>
+          <p>
+            Visit Skin Forecast, Skin Journal, and Daily Tips each day to adapt SPF, hydration, and evening cleansing to real weather conditions.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <div class="cta-banner">
+        <h2>Ready to build a calmer, smarter skincare routine?</h2>
+        <p>
+          Create your free DermShelf account to start organizing your shelf, checking ingredient compatibility, and exploring live daily skin insights.
+        </p>
+        <div class="hero-cta" style="justify-content:center;margin-bottom:0;">
+          <a href="auth.html?mode=register" id="cta-primary-btn" class="btn btn-white btn-lg">
+            Create Free Account
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-footer-inner">
+      <div class="brand-link">
+        <div class="brand-mark sm">DS</div>
+        <div class="brand-wordmark">
+          <strong>DermShelf</strong>
+          <span>Skincare Inventory &amp; Daily Hub</span>
+        </div>
+      </div>
+      <p>Educational skincare guidance only — consult a dermatologist for medical skin concerns.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var token = localStorage.getItem("dermshelf_token");
+        if (!token) return;
+
+        var loginBtn = document.getElementById("nav-login-btn");
+        var navCtaBtn = document.getElementById("nav-cta-btn");
+        var heroPrimaryBtn = document.getElementById("hero-primary-btn");
+        var ctaPrimaryBtn = document.getElementById("cta-primary-btn");
+
+        if (loginBtn) loginBtn.classList.add("hidden");
+        if (navCtaBtn) {
+          navCtaBtn.textContent = "Open Dashboard";
+          navCtaBtn.href = "dashboard.html";
+        }
+        if (heroPrimaryBtn) {
+          heroPrimaryBtn.textContent = "Open Dashboard";
+          heroPrimaryBtn.href = "dashboard.html";
+        }
+        if (ctaPrimaryBtn) {
+          ctaPrimaryBtn.textContent = "Go to Dashboard";
+          ctaPrimaryBtn.href = "dashboard.html";
+        }
+      } catch (e) {
+        // Keep public landing buttons if storage is unavailable
+      }
+    })();
+  </script>
+</body>
+</html>

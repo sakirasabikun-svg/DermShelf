@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Tips — DermShelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <main id="page-content">
+    <section id="tip-spotlight-slot" aria-label="Tip of the day" aria-live="polite">
+      <article class="tip-spotlight">
+        <div class="tip-spotlight-top">
+          <span class="badge badge-teal">Tip of the Day</span>
+        </div>
+        <div class="skeleton-block skeleton-line medium"></div>
+        <div class="skeleton-block skeleton-line"></div>
+      </article>
+    </section>
+
+    <section
+      id="tips-climate-strip"
+      class="hidden"
+      aria-label="Live weather skincare tip"
+      aria-live="polite"
+    ></section>
+
+    <section class="card" aria-labelledby="tips-filter-title">
+      <div class="card-header">
+        <div>
+          <h2 id="tips-filter-title" class="card-title">Browse Daily Tips</h2>
+          <p class="card-subtitle">
+            Filter bite-sized skincare advice by your skin type and routine slot, then save favorites locally.
+          </p>
+        </div>
+        <span id="tips-count" class="badge badge-neutral tabular">0 tips</span>
+      </div>
+
+      <div class="form-stack">
+        <div>
+          <span class="form-hint" style="display:block;margin-bottom:0.45rem;">Skin type:</span>
+          <div
+            id="tips-skin-pills"
+            class="quick-pills"
+            role="group"
+            aria-label="Filter tips by skin type"
+          ></div>
+        </div>
+
+        <div>
+          <span class="form-hint" style="display:block;margin-bottom:0.45rem;">Routine time:</span>
+          <div
+            id="tips-time-pills"
+            class="quick-pills"
+            role="group"
+            aria-label="Filter tips by time of day"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="tips-source-notice"
+      class="notice-strip hidden"
+      aria-live="polite"
+    ></section>
+
+    <section
+      id="tips-grid"
+      class="tips-grid"
+      aria-label="Daily skincare tips"
+      aria-live="polite"
+    >
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-line short"></div>
+        <div class="skeleton-block skeleton-line medium"></div>
+        <div class="skeleton-block skeleton-line"></div>
+      </div>
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-line short"></div>
+        <div class="skeleton-block skeleton-line medium"></div>
+        <div class="skeleton-block skeleton-line"></div>
+      </div>
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-line short"></div>
+        <div class="skeleton-block skeleton-line medium"></div>
+        <div class="skeleton-block skeleton-line"></div>
+      </div>
+    </section>
+
+    <section id="tips-empty" class="empty-state hidden" aria-live="polite"></section>
+
+    <section class="card" aria-labelledby="habit-checklist-title">
+      <div class="card-header">
+        <div>
+          <h2 id="habit-checklist-title" class="card-title">Daily Skincare Habit Checklist</h2>
+          <p class="card-subtitle">
+            Tick off today's core steps — saved automatically for today's date in your browser.
+          </p>
+        </div>
+        <button type="button" id="btn-reset-habits" class="btn btn-secondary btn-sm">
+          Reset Today
+        </button>
+      </div>
+
+      <div class="checklist-progress">
+        <div class="section-label-row">
+          <span class="form-hint">Today's progress</span>
+          <span id="habit-progress-text" class="badge badge-safe tabular">
+            0 of 7 completed (0%)
+          </span>
+        </div>
+        <div class="meter-track" aria-label="Daily habit completion progress">
+          <div id="habit-progress-bar" class="meter-fill safe" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div id="habit-checklist" class="checklist-list" aria-live="polite"></div>
+    </section>
+
+    <section class="notice-strip" aria-label="Educational guidance note">
+      <div>
+        <strong>Care Note:</strong> These tips and daily habits share general skincare guidance only. Individual skin sensitivity varies—if you notice persistent irritation, rash, or discomfort, pause new actives and consult a dermatologist.
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/tips.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skin Journal — DermShelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <main id="page-content">
+    <section class="card" aria-labelledby="journal-filter-title">
+      <div class="card-header">
+        <div>
+          <h2 id="journal-filter-title" class="card-title">Curated Skincare Guides</h2>
+          <p class="card-subtitle">
+            Browse practical reads on barrier care, active layering, sun protection, and seasonal hydration.
+          </p>
+        </div>
+        <span id="journal-count" class="badge badge-neutral tabular">0 articles</span>
+      </div>
+
+      <div class="form-stack">
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <input
+              type="search"
+              id="journal-search-input"
+              class="search-input"
+              style="max-width:420px;"
+              placeholder="Search articles, topics, or ingredients..."
+              aria-label="Search skin journal articles"
+            />
+          </div>
+        </div>
+
+        <div
+          id="journal-category-pills"
+          class="quick-pills"
+          role="group"
+          aria-label="Filter articles by category"
+        ></div>
+      </div>
+    </section>
+
+    <section
+      id="journal-source-notice"
+      class="notice-strip hidden"
+      aria-live="polite"
+    ></section>
+
+    <section
+      id="journal-grid"
+      class="articles-grid"
+      aria-label="Skincare journal articles"
+      aria-live="polite"
+    >
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-media"></div>
+        <div class="skeleton-block skeleton-line short"></div>
+        <div class="skeleton-block skeleton-line medium"></div>
+        <div class="skeleton-block skeleton-line"></div>
+      </div>
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-media"></div>
+        <div class="skeleton-block skeleton-line short"></div>
+        <div class="skeleton-block skeleton-line medium"></div>
+        <div class="skeleton-block skeleton-line"></div>
+      </div>
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-media"></div>
+        <div class="skeleton-block skeleton-line short"></div>
+        <div class="skeleton-block skeleton-line medium"></div>
+        <div class="skeleton-block skeleton-line"></div>
+      </div>
+    </section>
+
+    <section id="journal-empty" class="empty-state hidden" aria-live="polite"></section>
+
+    <section class="card" aria-labelledby="wiki-lookup-title">
+      <div class="card-header">
+        <div>
+          <h2 id="wiki-lookup-title" class="card-title">Live Dermatology Term Lookup</h2>
+          <p class="card-subtitle">
+            Search any ingredient or skincare concept for a quick encyclopedia summary.
+          </p>
+        </div>
+        <span class="badge badge-pm">Wikipedia Live</span>
+      </div>
+
+      <form id="wiki-form" class="form-stack" novalidate>
+        <div class="wiki-search-row">
+          <input
+            type="search"
+            id="wiki-input"
+            class="search-input"
+            placeholder="Search a skincare term (e.g. Niacinamide, Ceramide, Azelaic acid)..."
+            aria-label="Search dermatology or ingredient term on Wikipedia"
+          />
+          <button type="submit" id="wiki-submit" class="btn btn-primary">
+            Look Up Term
+          </button>
+        </div>
+      </form>
+
+      <div style="margin-top:0.9rem;">
+        <div
+          id="wiki-quick-pills"
+          class="quick-pills"
+          aria-label="Popular skincare terms"
+        ></div>
+      </div>
+
+      <div id="wiki-result" class="hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="notice-strip" aria-label="Educational guidance note">
+      <div>
+        <strong>Reading Note:</strong> Skin Journal articles and live encyclopedia summaries are for general skincare education only. For persistent rashes, severe acne, or medical skin concerns, consult a licensed dermatologist.
+      </div>
+    </section>
+  </main>
+
+  <div
+    id="article-modal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="article-modal-title"
+  >
+    <div class="modal-card reader-modal-card">
+      <div class="modal-header">
+        <h3 id="article-modal-title">Skin Journal Article</h3>
+        <button
+          type="button"
+          id="btn-close-article-modal"
+          class="icon-btn"
+          aria-label="Close article reader"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div id="article-modal-meta" class="reader-meta"></div>
+      <div id="article-modal-body" class="reader-prose"></div>
+
+      <div class="modal-actions" style="margin-top:1.25rem;">
+        <button type="button" id="btn-close-article-footer" class="btn btn-secondary">
+          Close Reader
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/journal.js"></script>
+</body>
+</html>

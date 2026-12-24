@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Lookup — DermShelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/content.css" />
+</head>
+<body>
+  <main id="page-content">
+    <section class="card" aria-labelledby="lookup-search-title">
+      <div class="card-header">
+        <div>
+          <h2 id="lookup-search-title" class="card-title">Search Real Skincare Products</h2>
+          <p class="card-subtitle">
+            Look up brands, product photos, and ingredient lists to prefill your shelf.
+          </p>
+        </div>
+        <span class="badge badge-teal">Open Beauty Facts</span>
+      </div>
+
+      <div
+        id="lookup-mode-tabs"
+        class="lookup-tabs"
+        role="tablist"
+        aria-label="Lookup mode"
+      >
+        <button
+          type="button"
+          class="lookup-tab active"
+          data-mode="name"
+          role="tab"
+          aria-selected="true"
+        >
+          Search by Name
+        </button>
+        <button
+          type="button"
+          class="lookup-tab"
+          data-mode="barcode"
+          role="tab"
+          aria-selected="false"
+        >
+          Lookup Barcode
+        </button>
+      </div>
+
+      <form id="lookup-form" class="form-stack" novalidate>
+        <div class="lookup-search-row">
+          <input
+            type="search"
+            id="lookup-input"
+            class="search-input"
+            placeholder="Search product name, brand, or active (e.g. CeraVe, niacinamide)..."
+            aria-label="Product name or barcode"
+          />
+          <button type="submit" id="lookup-submit" class="btn btn-primary">
+            Search Products
+          </button>
+        </div>
+      </form>
+
+      <div style="margin-top:0.9rem;">
+        <div
+          id="lookup-quick-pills"
+          class="quick-pills"
+          aria-label="Popular skincare searches"
+        ></div>
+      </div>
+
+      <p
+        id="lookup-meta"
+        class="form-hint hidden"
+        style="margin-top:0.85rem;"
+        aria-live="polite"
+      ></p>
+    </section>
+
+    <section class="notice-strip" aria-label="Database coverage note">
+      <div>
+        <strong>Community Database Note:</strong> Open Beauty Facts is crowdsourced, so search responses can occasionally be slow and local products or ingredient tags are sometimes incomplete. You can review or edit every field before saving to your shelf.
+      </div>
+    </section>
+
+    <section
+      id="lookup-results"
+      class="lookup-grid hidden"
+      aria-label="Lookup results"
+      aria-live="polite"
+    ></section>
+
+    <section id="lookup-empty" class="empty-state" aria-live="polite">
+      <h3>Find a product to get started</h3>
+      <p>
+        Type a brand, active ingredient, or bottle barcode above—or tap one of the quick search pills to pull live entries from Open Beauty Facts.
+      </p>
+      <a href="shelf.html?action=add" class="btn btn-secondary btn-sm">
+        + Add Manually Instead
+      </a>
+    </section>
+  </main>
+
+  <div
+    id="lookup-modal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lookup-modal-title"
+  >
+    <div class="modal-card" style="max-width:600px;">
+      <div class="modal-header">
+        <h3 id="lookup-modal-title">Product Details</h3>
+        <button
+          type="button"
+          id="btn-close-lookup-modal"
+          class="icon-btn"
+          aria-label="Close product details"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div id="lookup-modal-preview"></div>
+
+      <form id="lookup-add-form" class="form-stack" novalidate>
+        <div id="lookup-add-error" class="form-error hidden" role="alert"></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="lookup-add-name">Product Name *</label>
+            <input
+              id="lookup-add-name"
+              type="text"
+              placeholder="Product name"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="lookup-add-brand">Brand</label>
+            <input
+              id="lookup-add-brand"
+              type="text"
+              placeholder="Brand name"
+            />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="lookup-add-category">Category</label>
+            <select id="lookup-add-category">
+              <option value="cleanser">Cleanser</option>
+              <option value="toner">Toner</option>
+              <option value="serum">Serum</option>
+              <option value="moisturizer">Moisturizer</option>
+              <option value="sunscreen">Sunscreen</option>
+              <option value="treatment">Treatment</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="lookup-add-slot">Routine Slot</label>
+            <select id="lookup-add-slot">
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+              <option value="BOTH">BOTH</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="lookup-add-expiry">Expiry Date</label>
+          <input id="lookup-add-expiry" type="date" />
+          <span class="form-hint">Optional — add to receive expiry reminders in Expiry Tracker.</span>
+        </div>
+
+        <div class="field">
+          <label for="lookup-add-ingredients">Ingredients</label>
+          <textarea
+            id="lookup-add-ingredients"
+            rows="3"
+            placeholder="Comma-separated ingredients"
+          ></textarea>
+          <span class="form-hint">
+            Category and slot are auto-guessed from the listing; edit anything before saving.
+          </span>
+        </div>
+
+        <div
+          class="modal-actions"
+          style="justify-content:space-between;align-items:center;flex-wrap:wrap;"
+        >
+          <a
+            id="lookup-open-full-form"
+            href="shelf.html?action=add"
+            class="btn btn-ghost btn-sm"
+          >
+            Open in Full Form &rarr;
+          </a>
+
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+            <button type="button" id="btn-cancel-lookup-modal" class="btn btn-secondary">
+              Cancel
+            </button>
+            <button type="submit" id="btn-save-lookup-product" class="btn btn-primary">
+              Save to My Shelf
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/lookup.js"></script>
+</body>
+</html>
